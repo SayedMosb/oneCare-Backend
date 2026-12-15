@@ -27,8 +27,14 @@ if (process.env.NODE_ENV !== "test") {
 }
 
 // Swagger Documentation
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    explorer: true,
+    customSiteTitle: "OncoCare API Documentation"
+  })
+);
 // Health Check
 app.get("/api/health", (_req, res) => {
   res.json({

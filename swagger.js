@@ -603,6 +603,16 @@ const swaggerDefinition = {
   }
 };
 
+servers: [
+  {
+    url: "https://onecare-backend.vercel.app",
+    description: "Production server"
+  },
+  {
+    url: "http://localhost:4000",
+    description: "Local development server"
+  }
+],
 module.exports = swaggerJsdoc({
   definition: swaggerDefinition,
   apis: []
