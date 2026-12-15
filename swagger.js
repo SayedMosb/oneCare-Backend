@@ -28,12 +28,16 @@ const swaggerDefinition = {
     description: "REST API documentation for the OncoCare application"
   },
 
-  servers: [
-    {
-      url: "http://localhost:4000",
-      description: "Local development server"
-    }
-  ],
+servers: [
+  {
+    url: "https://onecare-backend.vercel.app",
+    description: "Production server"
+  },
+  {
+    url: "http://localhost:4000",
+    description: "Local development server"
+  }
+],
 
   tags: [
     { name: "Health" },
@@ -603,16 +607,6 @@ const swaggerDefinition = {
   }
 };
 
-servers: [
-  {
-    url: "https://onecare-backend.vercel.app",
-    description: "Production server"
-  },
-  {
-    url: "http://localhost:4000",
-    description: "Local development server"
-  }
-],
 module.exports = swaggerJsdoc({
   definition: swaggerDefinition,
   apis: []
