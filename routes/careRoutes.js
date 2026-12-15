@@ -1,0 +1,14 @@
+const router = require("express").Router();
+const c = require("../controllers/resourceController");
+const { protect } = require("../middlewares/auth");
+router.use(protect);
+router.get("/dashboard", c.dashboard);
+router.get("/notifications", c.listNotifications);
+router.patch("/notifications/:id/read", c.markNotificationRead);
+router.get("/messages", c.listMessages);
+router.post("/messages", c.sendMessage);
+router.get("/:resource", c.list);
+router.post("/:resource", c.create);
+router.patch("/:resource/:id", c.update);
+router.delete("/:resource/:id", c.remove);
+module.exports = router;
